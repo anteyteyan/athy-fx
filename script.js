@@ -150,15 +150,27 @@ if (pageKey && lessons[pageKey]) {
   }
 }
 
-// Dashboard reads only the two lesson-completion flags stored by this site.
+// Personalised dashboard preview reads only local lesson-completion flags.
 const dashboard = document.querySelector('.dashboard-content');
 if (dashboard) {
   const progress = readProgress();
-  const completed = ['snr', 'snd'].filter(key => progress.includes(key)).length;
-  const panel = document.createElement('div');
-  panel.className = 'dashboard-panel live-progress-panel';
-  panel.innerHTML = `<div class="panel-heading"><h3>Your local learning progress</h3><span>THIS DEVICE ONLY</span></div><p>${completed} of 2 topic lessons marked complete</p><div class="dashboard-progress"><i style="width:${completed * 50}%"></i></div><div class="progress-labels"><span>SNR ${progress.includes('snr') ? '✓' : 'Not yet complete'}</span><span>SND ${progress.includes('snd') ? '✓' : 'Not yet complete'}</span></div><a class="text-link gold-link" href="learn.html">Continue learning →</a>`;
-  dashboard.insertBefore(panel, dashboard.querySelector('.dashboard-panel'));
+  const snrDone = progress.includes('snr');
+  const sndDone = progress.includes('snd');
+  const completed = [snrDone, sndDone].filter(Boolean).length;
+  const bar = document.getElementById('dash-progress-bar');
+  const progressbar = dashboard.querySelector('[role="progressbar"]');
+  const copy = document.getElementById('dash-progress-copy');
+  const status = document.getElementById('dash-status');
+  const detail = document.getElementById('dash-status-detail');
+  if (bar) bar.style.width = `${completed * 50}%`;
+  if (progressbar) progressbar.setAttribute('aria-valuenow', String(completed));
+  if (copy) copy.textContent = `${completed} of 2 topic lessons marked complete on this device.`;
+  if (status) status.textContent = completed === 2 ? 'Great progress' : completed === 1 ? 'In progress' : 'Getting started';
+  if (detail) detail.textContent = 'Progress is saved only in this browser';
+  const snrLabel = document.getElementById('dash-snr-status');
+  const sndLabel = document.getElementById('dash-snd-status');
+  if (snrLabel) snrLabel.textContent = `SNR · ${snrDone ? 'Completed ✓' : 'Not completed'}`;
+  if (sndLabel) sndLabel.textContent = `SND · ${sndDone ? 'Completed ✓' : 'Not completed'}`;
 }
 
 // Demo forms validate in the browser but never transmit or retain submitted fields.
