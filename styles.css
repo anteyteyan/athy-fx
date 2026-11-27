@@ -150,3 +150,13 @@ section[id],article[id]{scroll-margin-top:100px}
   html{scroll-behavior:auto}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Stage 11: preserve the existing dark-and-champagne identity while refining mobile layout. */
+@media (max-width:700px){
+  .hero-actions{flex-direction:column;align-items:stretch;gap:12px}
+  .hero-actions .button{width:100%;flex:none}
+  .hero-actions .text-link{align-self:flex-start;padding:5px 0}
+  .hero-visual{width:100%;max-width:100%;margin-inline:0;overflow:hidden}
+  .floating-note{right:10px;max-width:calc(100% - 20px)}
+  .hero,.hero-visual,.section-wrap{min-width:0}
+}
