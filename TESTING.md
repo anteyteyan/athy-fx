@@ -31,3 +31,6 @@ Date: 2026-11-28
 ## Important limitations
 
 This is a static educational website prototype. It does not provide brokerage access, trading functionality, live market data, real authentication, paid checkout, or secure member-content protection. The proposed membership price is illustrative and not an active offer.
+
+
+Stage 12 policy-link fix: added privacy.html, terms.html and risk-disclaimer.html; footer links now point to their corresponding pages. These are starter notices requiring legal review before collecting data or selling subscriptions.
