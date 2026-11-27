@@ -34,3 +34,10 @@ This is a static educational website prototype. It does not provide brokerage ac
 
 
 Stage 12 policy-link fix: added privacy.html, terms.html and risk-disclaimer.html; footer links now point to their corresponding pages. These are starter notices requiring legal review before collecting data or selling subscriptions.
+
+
+## Stage 15 checks
+
+- Added a standalone Learning Academy page and local links from the dashboard and footer.
+- Existing SNR/SND progress flags are read from browser local storage; progress remains device/browser-specific.
+- Static HTML parsing, local-link checks, JavaScript syntax and CSS brace checks should be rerun before deployment. Browser/device visual testing is still required.

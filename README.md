@@ -65,3 +65,13 @@ Confirm a real domain, configure canonical URLs, generate the final sitemap, add
 - Registration remains a non-functional preview and does not create accounts.
 - Login and registration forms do not transmit or store credentials. Do not enter real passwords or personal information.
 - Real authentication, password handling, user records, membership verification and server-side progress are not implemented.
+
+
+## Stage 15: Learning Academy
+
+- Added `learning-academy.html` as a separate learning destination linked from the student dashboard and footer navigation.
+- Organised the academy into Forex Foundations, Support & Resistance, Supply & Demand, and educational Chart Analysis.
+- Added a local progress summary that reads existing SNR/SND completion flags from this browser. It does not sync between devices or accounts.
+- Preserved the existing midnight-charcoal and champagne-gold visual system and responsive layout.
+- All lessons and chart concepts remain educational; no live signals, trade instructions, brokerage links or real-money functionality are included.
+- Authentication, member verification and server-side progress remain unimplemented.

@@ -169,3 +169,23 @@ document.querySelectorAll('[data-demo-form]').forEach(form => {
     if (message) message.textContent = 'Demo only: nothing was sent or saved. Secure account and message services must be connected before launch.';
   });
 });
+
+// Stage 15: Learning Academy progress summary. This reads only local completion flags.
+const academy = document.querySelector('[data-academy]');
+if (academy) {
+  const completedTopics = ['snr', 'snd'].filter(key => readProgress().includes(key));
+  const count = completedTopics.length;
+  const countNode = document.getElementById('academy-progress-count');
+  const fill = document.getElementById('academy-progress-fill');
+  const note = document.getElementById('academy-progress-note');
+  if (countNode) countNode.textContent = `${count} of 2 tracked lessons`;
+  if (fill) fill.style.width = `${(count / 2) * 100}%`;
+  if (note) note.textContent = count ? 'SNR and SND completion is read from this browser.' : 'Complete SNR or SND lessons to see your local progress here.';
+  document.querySelectorAll('[data-course-status]').forEach(node => {
+    const key = node.dataset.courseStatus;
+    if (completedTopics.includes(key)) {
+      node.textContent = 'COMPLETED';
+      node.classList.add('is-complete');
+    }
+  });
+}
