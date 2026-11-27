@@ -160,3 +160,7 @@ section[id],article[id]{scroll-margin-top:100px}
   .floating-note{right:10px;max-width:calc(100% - 20px)}
   .hero,.hero-visual,.section-wrap{min-width:0}
 }
+
+/* Stage 14: clear demo account navigation */
+.auth-preview-link{display:flex;width:100%;margin-top:14px;min-height:44px;font-size:11px}
+.preview-pill{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}

@@ -56,3 +56,12 @@ Mobile refinements include safer small-screen spacing, a more usable expanded na
 ## Before publishing
 
 Confirm a real domain, configure canonical URLs, generate the final sitemap, add a branded social preview image, test Core Web Vitals on the deployed site, and connect analytics only with an appropriate privacy notice and consent approach. Search indexing and rankings are not guaranteed.
+
+
+## Stage 14: account experience preview
+
+- Login page includes a direct, clearly labelled link to preview the student dashboard.
+- Dashboard includes an exit-preview route back to the homepage.
+- Registration remains a non-functional preview and does not create accounts.
+- Login and registration forms do not transmit or store credentials. Do not enter real passwords or personal information.
+- Real authentication, password handling, user records, membership verification and server-side progress are not implemented.
