@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /student-dashboard.html
+Disallow: /404.html
+
+# Add a Sitemap directive after the production domain is confirmed.
